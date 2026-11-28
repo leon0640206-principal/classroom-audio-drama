@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="30 秒的原創校園有聲劇。點選台詞跳播，播放時會標亮目前段落。">
+<title>放學後的廣播室｜課堂有聲劇</title>
+<style>
+  :root {
+    color-scheme: light;
+    color: #18362e;
+    background: #f5f1e5;
+    font-family: "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+    --paper: #fffcf3;
+    --line: #c4cdbb;
+    --muted: #4b6258;
+    --orange: #9d391e;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  main { max-width: 59rem; margin: auto; padding: clamp(1rem, 5vw, 3rem) 1.15rem; }
+  header {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 1.25rem;
+    padding: clamp(1.65rem, 6vw, 3.9rem);
+    background: #16382f;
+    color: #fff8e5;
+  }
+  header::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 24rem;
+    aspect-ratio: 1;
+    right: -5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    border-radius: 50%;
+    background: repeating-radial-gradient(circle, transparent 0 1.38rem, #accbb44d 1.42rem 1.48rem);
+    mask-image: linear-gradient(to left, #000 40%, transparent);
+  }
+  h1, h2, p { margin: 0; }
+  .label { margin-bottom: 1rem; color: #f6c879; font-weight: 700; letter-spacing: .09em; }
+  h1 {
+    max-width: 10em;
+    font-size: clamp(2.2rem, 6.3vw, 4.5rem);
+    font-family: "Songti TC", "PMingLiU", serif;
+    line-height: 1.15;
+    letter-spacing: .035em;
+  }
+  .hook { margin-top: 1rem; color: #f0ecd9; line-height: 1.7; }
+  .player { margin-top: 1rem; padding: .85rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--paper); }
+  audio { display: block; width: 100%; }
+  #message { margin: .55rem .3rem 0; color: var(--orange); }
+  section { margin-top: 1.9rem; }
+  .heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem 1rem; margin-bottom: .85rem; }
+  h2 { font-size: 1.45rem; }
+  #help { color: var(--muted); line-height: 1.6; }
+  ol { list-style: none; padding: 0; margin: 0; display: grid; gap: .65rem; }
+  .cue {
+    display: grid;
+    grid-template-columns: 3.8rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .75rem;
+    width: 100%;
+    padding: .82rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: .8rem;
+    background: var(--paper);
+    color: inherit;
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+  }
+  .cue:hover { border-color: #648275; }
+  .cue:focus-visible { outline: 3px solid #1a6b50; outline-offset: 3px; }
+  .stamp { color: var(--orange); font-family: ui-monospace, monospace; font-weight: 700; }
+  .speaker { display: block; margin-bottom: .16rem; color: var(--muted); font-size: .9rem; font-weight: 700; }
+  .words { display: block; font-size: 1.06rem; line-height: 1.65; }
+  .icon { color: #28644e; }
+  .cue[aria-current="true"] { background: #e1efda; border-color: #4a795c; box-shadow: inset .25rem 0 #337354; }
+  @media (max-width: 520px) {
+    main { padding-inline: .8rem; }
+    header::after { width: 15rem; opacity: .65; }
+    .cue { grid-template-columns: 3.1rem minmax(0, 1fr) auto; gap: .5rem; padding-inline: .75rem; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="label">課堂有聲劇 · 30 秒</p>
+    <h1>放學後的廣播室</h1>
+    <p class="hook">放學後的走廊，一段沒播完的旋律正等著被找回。</p>
+  </header>
+
+  <div class="player">
+    <audio id="episode" controls preload="metadata" src="./audio/after-the-bell.wav" aria-label="放學後的廣播室"></audio>
+    <p id="message" role="status" hidden></p>
+  </div>
+
+  <section aria-labelledby="transcript-title">
+    <div class="heading">
+      <h2 id="transcript-title">互動劇本</h2>
+      <p id="help">點台詞可跳播，播放時會標亮目前段落。</p>
+    </div>
+    <ol aria-describedby="help">
+      <li><button class="cue" type="button" data-start="0">
+        <span class="stamp">00:00</span>
+        <span><span class="speaker">旁白</span><span class="words">放學鐘響了，廣播室卻還亮著燈。門縫裡，傳來一段陌生的旋律。</span></span>
+        <span class="icon" aria-hidden="true">▶</span>
+      </button></li>
+      <li><button class="cue" type="button" data-start="10">
+        <span class="stamp">00:10</span>
+        <span><span class="speaker">阿禾</span><span class="words">你聽，這是上次沒播完的校歌。先別關電源，我想把最後一段錄下來。</span></span>
+        <span class="icon" aria-hidden="true">▶</span>
+      </button></li>
+      <li><button class="cue" type="button" data-start="20">
+        <span class="stamp">00:20</span>
+        <span><span class="speaker">小澄</span><span class="words">錄好了！明天早上，全校都會聽見這段差點被遺忘的旋律。</span></span>
+        <span class="icon" aria-hidden="true">▶</span>
+      </button></li>
+    </ol>
+  </section>
+</main>
+<script>
+  const audio = document.querySelector('#episode');
+  const message = document.querySelector('#message');
+  const cues = [...document.querySelectorAll('.cue')];
+  let hasStarted = false;
+  let activeCue;
+
+  function highlightCurrentCue() {
+    // 時間戳按播放順序排列。從最後一筆往前找已經到達的段落。
+    const current = hasStarted && !audio.ended
+      ? cues.findLast(cue => Number(cue.dataset.start) <= audio.currentTime)
+      : undefined;
+
+    if (current === activeCue) return;
+    activeCue?.removeAttribute('aria-current');
+    current?.setAttribute('aria-current', 'true');
+    activeCue = current;
+  }
+
+  function showMessage(text) {
+    message.textContent = text;
+    message.hidden = !text;
+  }
+
+  for (const cue of cues) {
+    cue.addEventListener('click', async () => {
+      showMessage('');
+      audio.currentTime = Number(cue.dataset.start);
+      try {
+        await audio.play();
+      } catch (error) {
+        if (error.name !== 'AbortError') showMessage('無法播放音檔，請確認檔案可開啟後再試一次。');
+      }
+    });
+  }
+
+  audio.addEventListener('play', () => {
+    hasStarted = true;
+    showMessage('');
+    highlightCurrentCue();
+  });
+  audio.addEventListener('timeupdate', highlightCurrentCue);
+  audio.addEventListener('seeked', highlightCurrentCue);
+  audio.addEventListener('ended', highlightCurrentCue);
+  audio.addEventListener('error', () => showMessage('音檔載入失敗，請確認 audio 資料夾與網頁位於同一層。'));
+</script>
+</body>
+</html>
